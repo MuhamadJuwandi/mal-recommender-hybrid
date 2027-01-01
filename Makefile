@@ -4,7 +4,7 @@ setup:
 	pip install -r requirements.txt
 
 run-dashboard:
-	streamlit run dashboard/app.py
+	streamlit run generate_insights.py
 
 run-api:
 	uvicorn api.main:app --reload

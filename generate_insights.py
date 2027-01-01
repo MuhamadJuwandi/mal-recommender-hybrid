@@ -302,7 +302,7 @@ def display_recommendations(recommender, user_id, n_recs):
             with col:
                 img_url = row.get("image_url", "")
                 if not img_url or pd.isna(img_url):
-                    img_url = "https://via.placeholder.com/225x318?text=No+Image"
+                    img_url = "https://placehold.co/225x318/1e1e30/c0c0ff/png?text=No+Image"
                 st.image(img_url, use_container_width=True)
                 title = row.get("title", "Unknown")
                 st.markdown(f"<div class='anime-title'>{title}</div>", unsafe_allow_html=True)

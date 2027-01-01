@@ -4,6 +4,7 @@ import os
 from contextlib import asynccontextmanager
 from typing import Optional
 
+import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
@@ -65,13 +66,18 @@ def health_check() -> dict[str, object]:
     return {"status": "ok", "model_loaded": recommender is not None}
 
 
+def _records_json_safe(df: pd.DataFrame) -> list[dict]:
+    """Convert DataFrame rows to dicts with NaN/NaT normalized to JSON-compliant None."""
+    return df.astype(object).where(pd.notna(df), None).to_dict(orient="records")
+
+
 @app.get("/recommend/{user_id}", response_model=list[AnimeRecommendation])
 def get_recommendations(user_id: str, n: int = Query(default=10, ge=1, le=50)):
     """Return personalized hybrid recommendations (falls back to popular picks on cold start)."""
     if recommender is None:
         raise HTTPException(status_code=503, detail="Recommender model is not loaded.")
     recs = recommender.recommend(user_id, n_recommendations=n)
-    return recs.to_dict(orient="records")
+    return _records_json_safe(recs)
 
 
 @app.get("/cold-start", response_model=list[AnimeRecommendation])
@@ -80,4 +86,4 @@ def get_cold_start(n: int = Query(default=10, ge=1, le=50)):
     if recommender is None:
         raise HTTPException(status_code=503, detail="Recommender model is not loaded.")
     recs = recommender.get_popular_recommendations(n=n)
-    return recs.to_dict(orient="records")
+    return _records_json_safe(recs)

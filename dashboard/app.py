@@ -103,7 +103,7 @@ if recommender:
                     # Use placeholder if image_url is missing or invalid
                     img_url = row.get('image_url', '')
                     if not img_url or pd.isna(img_url):
-                        img_url = "https://via.placeholder.com/225x318?text=No+Image"
+                        img_url = "https://placehold.co/225x318/1e1e30/c0c0ff/png?text=No+Image"
                     
                     st.image(img_url, use_container_width=True)
                     st.markdown(f"<div class='anime-title'>{row['title']}</div>", unsafe_allow_html=True)
@@ -129,6 +129,7 @@ if recommender:
             sns.histplot(recommender.train_df['my_score'], bins=10, kde=False, ax=ax, color='#ff6b6b')
             ax.set_title("Distribution of User Ratings")
             st.pyplot(fig)
+            plt.close(fig)
             
     with tab2:
         st.header("Popular Genres")
@@ -136,9 +137,17 @@ if recommender:
             # Simple genre counting
             genres = recommender.anime_df['genre'].str.split(', ', expand=True).stack().value_counts().head(10)
             fig, ax = plt.subplots(figsize=(10, 5))
-            sns.barplot(x=genres.values, y=genres.index, ax=ax, palette="viridis")
+            sns.barplot(
+                x=genres.values,
+                y=genres.index,
+                hue=genres.index,
+                legend=False,
+                ax=ax,
+                palette="viridis",
+            )
             ax.set_title("Top 10 Anime Genres")
             st.pyplot(fig)
+            plt.close(fig)
 
 else:
     st.info("Please wait for the model to load or run preprocessing.")

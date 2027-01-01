@@ -26,7 +26,7 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Lint core modules and tests
-        run: ruff check api/ src/preprocess.py tests/
+        run: ruff check api/ src/ tests/
 
       - name: Run recommender and FastAPI endpoint tests
         run: python -m pytest -v
