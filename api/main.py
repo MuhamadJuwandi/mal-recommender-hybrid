@@ -37,7 +37,10 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="MAL Hybrid Recommender API",
-    description="REST inference API combining TruncatedSVD collaborative filtering and TF-IDF content re-ranking.",
+    description=(
+        "REST inference API combining TruncatedSVD collaborative filtering "
+        "and TF-IDF content re-ranking."
+    ),
     version="1.1.0",
     lifespan=lifespan,
 )
