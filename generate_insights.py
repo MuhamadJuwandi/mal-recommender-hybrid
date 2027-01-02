@@ -292,10 +292,12 @@ def build_anime_card_html(
         f'<span class="hybrid-pill">Hybrid {hybrid_text}</span>'
         "</div>"
         '<div class="bar-track">'
-        f'<div class="bar-fill" style="width: {bar_pct}%; background: linear-gradient(90deg, {c1}, {c2});"></div>'
+        f'<div class="bar-fill" style="width: {bar_pct}%; '
+        f'background: linear-gradient(90deg, {c1}, {c2});"></div>'
         "</div>"
         f'<div class="genre-row">{tags_html}</div>'
-        f'<a class="mal-link" href="{mal_url}" target="_blank" rel="noopener noreferrer">View on MyAnimeList ↗</a>'
+        f'<a class="mal-link" href="{mal_url}" target="_blank" '
+        'rel="noopener noreferrer">View on MyAnimeList ↗</a>'
         "</div>"
         "</div>"
     )
@@ -383,7 +385,10 @@ def render_sidebar(recommender: HybridRecommender) -> tuple[str, int, float]:
     )
 
     if selected_user == "Custom username...":
-        user_id = st.sidebar.text_input("Enter MAL Username (try any new name for cold-start)", value="new_visitor_2026")
+        user_id = st.sidebar.text_input(
+            "Enter MAL Username (try any new name for cold-start)",
+            value="new_visitor_2026",
+        )
     else:
         user_id = selected_user
 
@@ -549,11 +554,12 @@ def render_eda(stats: dict) -> None:
         if not stats["type_counts"].empty:
             st.subheader("Catalogue Breakdown by Format")
             tc = stats["type_counts"]
+            palette = ["#4F46E5", "#0284C7", "#10B981", "#F59E0B", "#EC4899", "#64748B"]
             fig2 = px.pie(
                 names=tc.index,
                 values=tc.values,
                 hole=0.45,
-                color_discrete_sequence=["#4F46E5", "#0284C7", "#10B981", "#F59E0B", "#EC4899", "#64748B"],
+                color_discrete_sequence=palette,
             )
             fig2.update_layout(template="plotly_white", height=380)
             st.plotly_chart(fig2, use_container_width=True)
@@ -631,8 +637,9 @@ def main() -> None:
         '<p class="hero-kicker">Two-Stage Recommender System · FastAPI &amp; Streamlit</p>'
         '<h1 class="hero-title">MyAnimeList Hybrid Recommender</h1>'
         '<p class="hero-sub">'
-        "Interactive recommendation engine pairing sparse <strong>TruncatedSVD</strong> collaborative "
-        "filtering with <strong>TF-IDF</strong> genre/title re-ranking and cold-start popularity fallback."
+        "Interactive recommendation engine pairing sparse <strong>TruncatedSVD</strong> "
+        "collaborative filtering with <strong>TF-IDF</strong> genre/title re-ranking and "
+        "cold-start popularity fallback."
         "</p>"
         "</div>",
         unsafe_allow_html=True,
